@@ -5,6 +5,25 @@ It is **only a client**: it speaks AHP over WebSocket to the host and the Telegr
 to the user. The host, agents, sessions and state all stay on the host side — this process
 owns no agent runtime and no session truth.
 
+## What it does
+
+**Control your coding agents from Telegram.** Ask questions, give tasks, send photos for
+analysis — your agents (pi, opencode, any ACP agent) run on your own ahpd host, and the bot
+is just the remote.
+
+## Features
+
+- **Converse & dispatch** — text turns to the attached session; photos inlined for analysis
+  (the caption is the question); `/repeat` re-sends the last answer.
+- **Steer sessions** — multi-session without losing work: switching never cancels a running
+  turn; `/sessions`, `/new`, `/folder`, `/cancel` + ⏹ stop buttons.
+- **Configure the run** — agent (harness) picker, `/model` paginated picker with filter,
+  working-directory picker with a trust gate.
+- **Stay in the loop** — `/status` (session state, active sessions, agent catalog), typing
+  indicator, 🤔 receipt ack, tool confirmations and elicitation buttons with Allow/Reject.
+- **Boundaries** — owner-only, text + photos only, final answers only (no token streaming);
+  sessions live on the host and survive bot restarts.
+
 ## Setup
 
 Three pieces, in order:
@@ -33,8 +52,9 @@ Then DM your bot: the first message creates a session on the host and attaches t
 - [x] Spec — v0.1.0 settled (`docs/spec.md`)
 - [x] SDK quick references — `docs/ref-ahp.md`, `docs/ref-grammy.md`
 - [x] Implementation (v0.1.0) — owner-gated bridge, `/new` `/folder` `/sessions`
-  `/status` `/cancel` `/model` `/help`, new-session agent/folder pickers,
-  first contact, busy rejection, chunked plain-text replies, folder trust,
-  host offline/reconnect with re-verify. `bun run test` (mocked AHP host +
-  `grammy-testing`), `bun run typecheck`.
+  `/status` `/cancel` `/repeat` `/model` `/help`, new-session agent/folder pickers,
+  first contact, busy rejection, rich markdown replies, photo attachments,
+  tool confirmations, folder trust, typing indicator, host offline/reconnect
+  with re-verify. `bun run test` (mocked AHP host + `grammy-testing`),
+  `bun run typecheck`.
 - [x] Live run against a real AHP host (`bun start`, env per spec §7)
