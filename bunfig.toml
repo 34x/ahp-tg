@@ -1,0 +1,11 @@
+[test]
+
+# Coverage only counts src/ (thirdparty/ and test files themselves are noise).
+coveragePathIgnorePatterns = ["node_modules/**", "thirdparty/**", "test/**"]
+coverageSkipTestFiles = true
+
+# CI ratchet: the run fails when coverage regresses below this. The baseline
+# is 97% overall; 95% keeps defensive-path noise out while catching real drops.
+coverageThreshold = { line = 95, function = 95 }
+
+coverageDir = "coverage"

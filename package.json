@@ -1,0 +1,21 @@
+{
+  "name": "ahp-tg",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun src/index.ts",
+    "test": "bun test --path-ignore-patterns \"thirdparty/**\" --coverage --coverage-reporter=text --coverage-skip-test-files",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "grammy-testing": "^0.26.0",
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@microsoft/agent-host-protocol": "^1.1.0",
+    "grammy": "^1.46.0",
+    "md-to-telegram": "^0.1.1",
+    "tellegram": "^1.1.20"
+  }
+}
